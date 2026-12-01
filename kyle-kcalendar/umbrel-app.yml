@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.1.0"
+version: "0.1.1"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -25,7 +25,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  First Umbrel release: the foundation. Calendar, lists and chores come next. On Umbrel, creating the first admin needs the app password umbrelOS shows as a setup code. First-run setup, sign-in, invite links and password reset links. Family members with colors, avatars, birthdays and roles. Wall display pairing with a code, and parent PINs on the display. Live updates on every screen. Nightly backups, restore, export and permanent delete. Safe start-up after updates: backup first, and read-only safe mode if a database change fails.
+  Fixed a fresh install opening to "Can't reach Kcalendar": Kcalendar now waits for its database to be ready before setting up. If the database can't be set up on first start, Kcalendar stops and starts again instead of running empty. A database restart no longer takes Kcalendar down with it. When the server has a problem, the screen says so instead of blaming Wi-Fi or Tailscale. Fixed setup and Family asking for a birthday year when the year was left empty. Choices such as "Week starts on" now show the selected option filled in, in light and dark themes.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
