@@ -15,7 +15,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/kyleken/kcalendar:0.1.0@sha256:0a078a422ed4847ea12f7d1b2283795996a2f5bcadc4209f61cb9d16b152fd4d
+    image: ghcr.io/kyleken/kcalendar:0.1.1@sha256:78acfc3d82e5897e957347cce146ee1bfe260e9e731a9fcbd221fb72126673dc
     restart: on-failure
     stop_grace_period: 30s
     init: true
@@ -30,6 +30,7 @@ services:
     volumes:
       # Nightly backups (backups/) and app files. Back this up.
       - ${APP_DATA_DIR}/data/app:/data
+    # Start order only. Kcalendar itself waits until the database answers before it does anything.
     depends_on:
       - db
 
