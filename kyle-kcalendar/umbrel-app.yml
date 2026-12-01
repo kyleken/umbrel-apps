@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.2.0"
+version: "0.2.1"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -26,7 +26,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  New: the calendar. Add one-time, all-day and multi-day events, pick who they are for, and add a place and notes. Repeating events: daily, weekly on chosen days, monthly, yearly, every N, ending never, on a date or after a number of times. Change or delete just one occurrence, that one and all later ones, or all of them. Day, week, month and agenda views, with family filters and each person's color. Today's schedule and "counting down" on the home screen and the wall display; birthdays from Family appear on the calendar. The wall display has a calendar screen; a parent taps their avatar to add events, and deleting there needs the parent PIN. Deleted events stay in "Recently deleted" for 30 days. Settings > Calendar: which view opens first, and whether to show weekends. Backups made before this update can still be restored after it.
+  Fixed the update to 0.2.0 stopping in safe mode on Umbrel: Kcalendar couldn't write backups into its data folder, so it couldn't take the backup it needs before updating. It now makes that folder its own when it starts. If you were in safe mode, this update finishes the job: it backs up, adds the calendar and returns to normal. Nothing was lost. Nightly backups, which had the same problem, now work. Kcalendar checks at every start that backups can be written, and says so under Settings > About and Backups & data if they can't. Backup files can now be read only by Kcalendar itself.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
