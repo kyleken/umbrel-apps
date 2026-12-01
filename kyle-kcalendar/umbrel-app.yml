@@ -1,0 +1,45 @@
+# Template: scripts/umbrel-package.mjs fills the {{...}} values for each release.
+manifestVersion: 1
+id: kyle-kcalendar
+storage:
+  dataRoot: data
+category: productivity
+name: Kcalendar
+version: "0.1.0"
+tagline: Your family's calendar, lists and chores in one place
+description: >-
+  **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
+  setup code: use the password shown on this page. Only someone who can see it can create the
+  first admin, and the code isn't needed again after that.
+
+
+  Kcalendar is a family organizer: a shared calendar, a grocery list that works with Alexa,
+  to-dos, and a chore chart with points and rewards, on phones, computers and a wall
+  touchscreen. This version is the foundation: family members, sign-in, wall display pairing,
+  settings, live updates and backups. Calendar, lists and chores come in the next updates.
+
+
+  Kcalendar has its own family sign-in, so Umbrel's login is turned off for it. Reach it at
+  home on port 18070, or from anywhere over Tailscale. Nothing is opened to the internet.
+
+
+  Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
+releaseNotes: >-
+  First Umbrel release: the foundation. Calendar, lists and chores come next. On Umbrel, creating the first admin needs the app password umbrelOS shows as a setup code. First-run setup, sign-in, invite links and password reset links. Family members with colors, avatars, birthdays and roles. Wall display pairing with a code, and parent PINs on the display. Live updates on every screen. Nightly backups, restore, export and permanent delete. Safe start-up after updates: backup first, and read-only safe mode if a database change fails.
+
+developer: kyleken
+website: https://github.com/kyleken/umbrel-apps#kcalendar
+dependencies: []
+repo: https://github.com/kyleken/umbrel-apps
+support: https://github.com/kyleken/umbrel-apps/issues
+
+port: 18070
+gallery: []
+path: ""
+icon: https://raw.githubusercontent.com/kyleken/umbrel-apps/main/kyle-kcalendar/icon.png
+
+defaultUsername: ""
+deterministicPassword: true
+
+submitter: kyleken
+submission: https://github.com/kyleken/umbrel-apps

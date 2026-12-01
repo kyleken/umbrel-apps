@@ -1,0 +1,45 @@
+# Template: scripts/umbrel-package.mjs fills the {{...}} values for each release.
+# Images are pinned to exact digests. Everything Kcalendar stores is in ${APP_DATA_DIR}/data.
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Format: <app-id>_<docker-service-name>_1
+      APP_HOST: kyle-kcalendar_web_1
+      APP_PORT: 3870
+      # Kcalendar has its own sign-in for every request (family accounts, paired wall-display
+      # tokens). Umbrel's login gets in its way: the wall display must never see a login page,
+      # it can't follow you to a Tailscale address, and it hides the home-screen icon and
+      # manifest from iPhones. The first admin needs the setup code below.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/kyleken/kcalendar:0.1.0@sha256:0a078a422ed4847ea12f7d1b2283795996a2f5bcadc4209f61cb9d16b152fd4d
+    restart: on-failure
+    stop_grace_period: 30s
+    init: true
+    environment:
+      NODE_ENV: production
+      # Container names, not service names: Umbrel puts every app on one shared network.
+      DATABASE_URL: postgres://kcalendar:${APP_PASSWORD}@kyle-kcalendar_db_1:5432/kcalendar
+      # Encrypts saved calendar sign-ins. Umbrel keeps it the same across updates.
+      KC_SECRET: ${APP_SEED}
+      # The first admin needs this code: the password umbrelOS shows on the app's page.
+      KC_SETUP_CODE: ${APP_PASSWORD}
+    volumes:
+      # Nightly backups (backups/) and app files. Back this up.
+      - ${APP_DATA_DIR}/data/app:/data
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    restart: on-failure
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_USER: kcalendar
+      POSTGRES_PASSWORD: ${APP_PASSWORD}
+      POSTGRES_DB: kcalendar
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data

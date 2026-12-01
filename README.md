@@ -7,6 +7,7 @@ Community app store for umbrelOS.
 | **MS Mail** (`kyle-ms-mail`) | Recommended. Windows 11 Enterprise LTSC VM with the new Outlook, plus Apache Guacamole, so Outlook opens in any browser with clipboard and audio. |
 | **Outlook Box** (`kyle-outlook-box`) | Just the Windows VM with the new Outlook, viewed with the basic built-in web viewer or RDP on port 3389. |
 | **openGym** (`kyle-opengym`) | Self-hosted gym tracker ([openGym](https://github.com/DuarteSantos8/openGym) 1.4.5, AGPL-3.0). Port 18090. See [openGym](#opengym) below. |
+| **Kcalendar** (`kyle-kcalendar`) | Family calendar, lists and chores for phones, computers and a wall display. Port 18070. See [Kcalendar](#kcalendar) below. |
 
 Install MS Mail or Outlook Box, not both: each one runs its own Windows VM.
 
@@ -23,6 +24,7 @@ Then from any device on your tailnet open:
 - MS Mail: `http://<umbrel-tailscale-name>:18080`
 - Outlook Box: `http://<umbrel-tailscale-name>:18006`, or RDP to `<umbrel-tailscale-name>:3389`
 - openGym: `http://umbrel:18090` (or another Tailscale form), after setting `ORIGIN` (below)
+- Kcalendar: `http://umbrel:18070`, and `http://umbrel:18070/display` for a wall display
 
 ## Notes (MS Mail and Outlook Box)
 
@@ -140,3 +142,23 @@ If it's lost anyway, see "Recovery codes" in openGym's `docs/SELF_HOSTING.md`.
 
 Change both image tags in `kyle-opengym/docker-compose.yml` and `version` in
 `umbrel-app.yml`, push, then remove and re-add the store in umbrelOS and click **Update**.
+
+## Kcalendar
+
+Kcalendar runs here over plain http, and each family member signs in with their own Kcalendar
+account. Use it over Tailscale away from home. Nothing is opened to the internet.
+
+What the package sets up:
+
+- Image pinned to Kcalendar `0.1.0` (built from a private repository), with PostgreSQL 17;
+  data in `data/app` (backups in `data/app/backups`) and `data/db` of the app's folder.
+- Umbrel's login is off (`PROXY_AUTH_ADD=false`), because the wall display must never see a
+  login page. Kcalendar checks every request itself.
+- The first admin needs a **setup code**: the password umbrelOS shows on the app's page. After
+  that, add family members and send invite links from Kcalendar's Family page.
+- A wall display: open `http://umbrel:18070/display` on the screen, then enter the code it shows
+  in Kcalendar under Settings > Wall displays.
+
+0.1.0 is the foundation: family members, sign-in, wall display pairing, settings, live updates
+and nightly backups. Calendar, lists and chores come in later versions.
+
