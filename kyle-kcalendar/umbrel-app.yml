@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.2.1"
+version: "0.3.0"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -16,8 +16,9 @@ description: >-
   Kcalendar is a family organizer: a shared calendar, a grocery list that works with Alexa,
   to-dos, and a chore chart with points and rewards, on phones, computers and a wall
   touchscreen. This version has the family calendar (events, repeating events, and day, week,
-  month and agenda views), family members, sign-in, wall display pairing, settings, live
-  updates and backups. Calendar sync, lists and chores come in the next updates.
+  month and agenda views), read-only calendars from ICS links (schools, teams, Google and
+  Outlook), family members, sign-in, wall display pairing, settings, live updates and backups.
+  Two-way calendar sync, lists and chores come in the next updates.
 
 
   Kcalendar has its own family sign-in, so Umbrel's login is turned off for it. Reach it at
@@ -26,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Fixed the update to 0.2.0 stopping in safe mode on Umbrel: Kcalendar couldn't write backups into its data folder, so it couldn't take the backup it needs before updating. It now makes that folder its own when it starts. If you were in safe mode, this update finishes the job: it backs up, adds the calendar and returns to normal. Nothing was lost. Nightly backups, which had the same problem, now work. Kcalendar checks at every start that backups can be written, and says so under Settings > About and Backups & data if they can't. Backup files can now be read only by Kcalendar itself.
+  New: connected calendars. Paste a calendar's ICS link under Settings > Connected calendars to show a school, team or shared calendar in Kcalendar. Google Calendar and Outlook.com calendars work this way too, read-only. Connected calendars are checked every 5 minutes, show in the color of the person you pick, and can be hidden or disconnected. Their events are for looking; change them where they live. Event times can be any minute, such as 5:40 PM. Time entry follows your 12 or 24-hour clock setting, on every screen. If a connected calendar's link stops working, Kcalendar keeps the last copy and says what is wrong.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
