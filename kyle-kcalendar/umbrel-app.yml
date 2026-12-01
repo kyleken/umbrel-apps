@@ -25,7 +25,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  First Umbrel release: the foundation. Calendar, lists and chores come next. On Umbrel, creating the first admin needs the app password umbrelOS shows as a setup code. First-run setup, sign-in, invite links and password reset links. Family members with colors, avatars, birthdays and roles. Wall display pairing with a code, and parent PINs on the display. Live updates on every screen. Nightly backups, restore, export and permanent delete. Safe start-up after updates: backup first, and read-only safe mode if a database change fails.
+  First Umbrel release: the foundation. Calendar, lists and chores come next. On Umbrel, creating the first admin needs the app password umbrelOS shows as a setup code. First-run setup, sign-in, invite links and password reset links. Family members with colors, avatars, birthdays and roles. Wall display pairing with a code, and parent PINs on the display. Live updates on every screen. Nightly backups, restore, export and permanent delete. Safe start-up after updates: backup first, and read-only safe mode if a database change fails.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
