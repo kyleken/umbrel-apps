@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.1.1"
+version: "0.2.0"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -15,8 +15,9 @@ description: >-
 
   Kcalendar is a family organizer: a shared calendar, a grocery list that works with Alexa,
   to-dos, and a chore chart with points and rewards, on phones, computers and a wall
-  touchscreen. This version is the foundation: family members, sign-in, wall display pairing,
-  settings, live updates and backups. Calendar, lists and chores come in the next updates.
+  touchscreen. This version has the family calendar (events, repeating events, and day, week,
+  month and agenda views), family members, sign-in, wall display pairing, settings, live
+  updates and backups. Calendar sync, lists and chores come in the next updates.
 
 
   Kcalendar has its own family sign-in, so Umbrel's login is turned off for it. Reach it at
@@ -25,7 +26,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Fixed a fresh install opening to "Can't reach Kcalendar": Kcalendar now waits for its database to be ready before setting up. If the database can't be set up on first start, Kcalendar stops and starts again instead of running empty. A database restart no longer takes Kcalendar down with it. When the server has a problem, the screen says so instead of blaming Wi-Fi or Tailscale. Fixed setup and Family asking for a birthday year when the year was left empty. Choices such as "Week starts on" now show the selected option filled in, in light and dark themes.
+  New: the calendar. Add one-time, all-day and multi-day events, pick who they are for, and add a place and notes. Repeating events: daily, weekly on chosen days, monthly, yearly, every N, ending never, on a date or after a number of times. Change or delete just one occurrence, that one and all later ones, or all of them. Day, week, month and agenda views, with family filters and each person's color. Today's schedule and "counting down" on the home screen and the wall display; birthdays from Family appear on the calendar. The wall display has a calendar screen; a parent taps their avatar to add events, and deleting there needs the parent PIN. Deleted events stay in "Recently deleted" for 30 days. Settings > Calendar: which view opens first, and whether to show weekends. Backups made before this update can still be restored after it.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
