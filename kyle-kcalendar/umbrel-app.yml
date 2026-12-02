@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.5.2"
+version: "0.5.3"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  A task ticked off today **stays in today's list, shown ticked**, for the rest of the day. Tap it again to untick it. Each person's column now has a **Later** box under today's tasks. It holds tasks with a later date or no date, and a repeating task's next turn. Ticking a repeating task that **isn't due yet asks first**: "Leave it" or "Mark it done early". Tapping the same task twice in a row counts once. The server refuses a second tick on a repeating task unless it was meant, so two screens can't skip a day between them. The column's number counts what is left to do today. Home, and the Tasks card on the display's Today screen, keep today's ticks showing too.
+  Wall display, Today screen: **Today's tasks** now shows each family member in their own column with what they have to do today. Ticked tasks stay showing; tasks for later are left for the Tasks tab. A tick in a person's column on Today is recorded as theirs, the same as on the Tasks tab. Today's schedule is narrower to make room, and Counting down, Lists and Birthdays sit in a row under the tasks. On a display narrower than about 1100 pixels the schedule goes on top and the rest underneath.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
