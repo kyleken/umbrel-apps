@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.3.1"
+version: "0.3.2"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  New: choose who an event from a connected calendar is for. Open the event, pick the people, and save. A repeating event takes the choice for every time it happens. The choice is saved in Kcalendar only and survives the 5-minute checks. Google, Outlook or the school's calendar isn't changed. "Use the calendar's person" puts an event back to whoever the connected calendar belongs to.
+  Fixed: choosing who a connected calendar's event is for now reaches the other events with the same name. Many calendars send each week's practice or lesson as its own event, and Google splits a repeating event in two when "this and following events" is edited, so a choice made on one didn't show on the next. When you open a connected event, **Do the same for every "name" in this calendar** is ticked whenever the calendar has more events with that name. Untick it to change only the one you opened. The choice is remembered by name, so events that arrive in the calendar later get the same people. "Use the calendar's person" with the box ticked puts them all back and forgets the name. If you already chose people in 0.3.1: open one of those events and choose Save. The box is ticked for you.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
