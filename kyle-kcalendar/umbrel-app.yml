@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.5.1"
+version: "0.5.2"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  New: **Everyone** in Tasks shows a column for each person, side by side, with a column for tasks that are for anyone. A task shared by two people is in both columns. On a phone the columns stack. On the wall display the Tasks tab opens on these columns, and a tick in a person's column is recorded as theirs. With permission to add tasks, each column has a **+** that starts a task for that person. Fixed: on the wall display, choosing a person in the Tasks tab and ticking their task answered "Tap your picture first" every time. The row of people in the Tasks tab only chose whose tasks to show; the pictures that say who is using the display are the ones at the top right, and the message didn't make that clear. Now, with one person's tasks showing, or in a person's column, a tick is recorded as theirs straight away. In the Anyone column, or on the Today screen, ticking a task opens **Who did it?** with the family's pictures. Tap yours and the task is ticked. The same goes for ticking a step inside a task. A kid who tries to tick someone else's task is told so in plain words.
+  A task ticked off today **stays in today's list, shown ticked**, for the rest of the day. Tap it again to untick it. Each person's column now has a **Later** box under today's tasks. It holds tasks with a later date or no date, and a repeating task's next turn. Ticking a repeating task that **isn't due yet asks first**: "Leave it" or "Mark it done early". Tapping the same task twice in a row counts once. The server refuses a second tick on a repeating task unless it was meant, so two screens can't skip a day between them. The column's number counts what is left to do today. Home, and the Tasks card on the display's Today screen, keep today's ticks showing too.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
