@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.5.0"
+version: "0.5.1"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  **Add** a task by typing its name, or choose **New task** for the details: who it is for, a due date and time, priority, steps, and notes. **Who**: one person, several, or nobody, which means anyone in the family can do it. **Views**: Mine, Everyone, or one person. Tasks are grouped as Overdue, Today, Next 7 days, Later and No date. Finished tasks stay under Done for 30 days. **Tick it off** with a tap, with Undo. Steps can be ticked one by one and show as "1 of 3 steps". **Repeating tasks**: every day, week, two weeks, month, year, or your own number. Ticking one off brings it back with its next date and a fresh checklist. A task done late is never given a date in the past, and "the 31st" stays the 31st in months that have one. **On the calendar**: tick "Show on the calendar on its due date" and the task appears there until it is done. Opening it from the calendar opens the task. **Home** shows what is overdue or due today for you. **Wall display**: a Tasks tab and a card on Today. Tap your picture, then tick what you did, so Kcalendar knows who did it. **Kids** can tick their own tasks and tasks for anyone, and open a task to see its steps. Making, changing and deleting tasks follow the same rules as events. Deleted tasks can be brought back for 30 days. Tasks are in backups and the full export. On a phone the bar at the bottom is now Home, Calendar, Lists, Tasks and More; Settings moved under More with Family and Activity.
+  New: **Everyone** in Tasks shows a column for each person, side by side, with a column for tasks that are for anyone. A task shared by two people is in both columns. On a phone the columns stack. On the wall display the Tasks tab opens on these columns, and a tick in a person's column is recorded as theirs. With permission to add tasks, each column has a **+** that starts a task for that person. Fixed: on the wall display, choosing a person in the Tasks tab and ticking their task answered "Tap your picture first" every time. The row of people in the Tasks tab only chose whose tasks to show; the pictures that say who is using the display are the ones at the top right, and the message didn't make that clear. Now, with one person's tasks showing, or in a person's column, a tick is recorded as theirs straight away. In the Anyone column, or on the Today screen, ticking a task opens **Who did it?** with the family's pictures. Tap yours and the task is ticked. The same goes for ticking a step inside a task. A kid who tries to tick someone else's task is told so in plain words.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
