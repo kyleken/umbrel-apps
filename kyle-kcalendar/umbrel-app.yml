@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.4.0"
+version: "0.5.0"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  **Add** by typing. Amounts are read: "2 lb chicken", "eggs x2", "3 apples". Items you have added before are suggested as you type, and the ones you add most often sit under the box. **Aisles**: each item goes to its aisle by itself. Tap an item to move it, and Kcalendar remembers for next time. **More > Arrange aisles** puts them in the order you walk your store. **Adding the same item again** raises its amount. If it was already in the cart, it comes back onto the list. **Check off** with a tap, tap again to undo. **Clear checked** empties the cart, with Undo. **Shop** opens shopping mode on a phone: large rows, nothing else on screen, and the screen stays on where the browser allows it. **No signal in the store**: adding and checking off keep working. They are saved on the phone and sent when Kcalendar can be reached again, and the app reopens to your list in the meantime. **Two people shopping** see each other's check-offs as they happen. **More lists**: Costco, Hardware, Packing. A list is either shopping with aisles or a plain checklist. Deleted lists can be brought back for 30 days. **Paste a list** one item per line, **Share as text**, and **Print**. **Wall display**: a Lists tab and a card on Today. Anyone can add and check off; clearing the cart and changing items need a parent's avatar tapped. **Kids** can add, check off, and fix or remove what they added themselves. On a phone, Family and Activity moved under **More** to make room for Lists. Lists are in backups and the full export.
+  **Add** a task by typing its name, or choose **New task** for the details: who it is for, a due date and time, priority, steps, and notes. **Who**: one person, several, or nobody, which means anyone in the family can do it. **Views**: Mine, Everyone, or one person. Tasks are grouped as Overdue, Today, Next 7 days, Later and No date. Finished tasks stay under Done for 30 days. **Tick it off** with a tap, with Undo. Steps can be ticked one by one and show as "1 of 3 steps". **Repeating tasks**: every day, week, two weeks, month, year, or your own number. Ticking one off brings it back with its next date and a fresh checklist. A task done late is never given a date in the past, and "the 31st" stays the 31st in months that have one. **On the calendar**: tick "Show on the calendar on its due date" and the task appears there until it is done. Opening it from the calendar opens the task. **Home** shows what is overdue or due today for you. **Wall display**: a Tasks tab and a card on Today. Tap your picture, then tick what you did, so Kcalendar knows who did it. **Kids** can tick their own tasks and tasks for anyone, and open a task to see its steps. Making, changing and deleting tasks follow the same rules as events. Deleted tasks can be brought back for 30 days. Tasks are in backups and the full export. On a phone the bar at the bottom is now Home, Calendar, Lists, Tasks and More; Settings moved under More with Family and Activity.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
