@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.5.3"
+version: "0.5.4"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Wall display, Today screen: **Today's tasks** now shows each family member in their own column with what they have to do today. Ticked tasks stay showing; tasks for later are left for the Tasks tab. A tick in a person's column on Today is recorded as theirs, the same as on the Tasks tab. Today's schedule is narrower to make room, and Counting down, Lists and Birthdays sit in a row under the tasks. On a display narrower than about 1100 pixels the schedule goes on top and the rest underneath.
+  New: a task can repeat on **chosen days of the week**. In a task's Repeat box choose **Other…**, then tap the days: Monday, Tuesday, Wednesday and Friday, or Monday to Friday, or any other set. "Other…" opens on Monday to Friday. **Monday to Friday** and **Every day** buttons pick those in one tap. **Every…** is still there for "every 3 weeks" and the like. Ticking the task off brings it back on the next of its days, skipping the days left out. The task shows its days: "Mon, Tue, Wed, Fri", "Weekdays" or "Weekends". If the due date you pick isn't one of the task's days, it is first due on the next day that is, and the form says so before you save.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
