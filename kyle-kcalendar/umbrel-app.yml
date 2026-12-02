@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.3.0"
+version: "0.3.1"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  New: connected calendars. Paste a calendar's ICS link under Settings > Connected calendars to show a school, team or shared calendar in Kcalendar. Google Calendar and Outlook.com calendars work this way too, read-only. Connected calendars are checked every 5 minutes, show in the color of the person you pick, and can be hidden or disconnected. Their events are for looking; change them where they live. Event times can be any minute, such as 5:40 PM. Time entry follows your 12 or 24-hour clock setting, on every screen. If a connected calendar's link stops working, Kcalendar keeps the last copy and says what is wrong.
+  New: choose who an event from a connected calendar is for. Open the event, pick the people, and save. A repeating event takes the choice for every time it happens. The choice is saved in Kcalendar only and survives the 5-minute checks. Google, Outlook or the school's calendar isn't changed. "Use the calendar's person" puts an event back to whoever the connected calendar belongs to.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
