@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.3.2"
+version: "0.4.0"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Fixed: choosing who a connected calendar's event is for now reaches the other events with the same name. Many calendars send each week's practice or lesson as its own event, and Google splits a repeating event in two when "this and following events" is edited, so a choice made on one didn't show on the next. When you open a connected event, **Do the same for every "name" in this calendar** is ticked whenever the calendar has more events with that name. Untick it to change only the one you opened. The choice is remembered by name, so events that arrive in the calendar later get the same people. "Use the calendar's person" with the box ticked puts them all back and forgets the name. If you already chose people in 0.3.1: open one of those events and choose Save. The box is ticked for you.
+  **Add** by typing. Amounts are read: "2 lb chicken", "eggs x2", "3 apples". Items you have added before are suggested as you type, and the ones you add most often sit under the box. **Aisles**: each item goes to its aisle by itself. Tap an item to move it, and Kcalendar remembers for next time. **More > Arrange aisles** puts them in the order you walk your store. **Adding the same item again** raises its amount. If it was already in the cart, it comes back onto the list. **Check off** with a tap, tap again to undo. **Clear checked** empties the cart, with Undo. **Shop** opens shopping mode on a phone: large rows, nothing else on screen, and the screen stays on where the browser allows it. **No signal in the store**: adding and checking off keep working. They are saved on the phone and sent when Kcalendar can be reached again, and the app reopens to your list in the meantime. **Two people shopping** see each other's check-offs as they happen. **More lists**: Costco, Hardware, Packing. A list is either shopping with aisles or a plain checklist. Deleted lists can be brought back for 30 days. **Paste a list** one item per line, **Share as text**, and **Print**. **Wall display**: a Lists tab and a card on Today. Anyone can add and check off; clearing the cart and changing items need a parent's avatar tapped. **Kids** can add, check off, and fix or remove what they added themselves. On a phone, Family and Activity moved under **More** to make room for Lists. Lists are in backups and the full export.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
