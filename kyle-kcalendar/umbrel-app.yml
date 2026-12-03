@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.2"
+version: "0.6.3"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  **Scroll bars are hidden** on every screen: the wall display, phones and computers. Everything still scrolls by finger, mouse wheel, trackpad or the keyboard (arrow keys, Page Down, Space, End). Good to know: with no bar showing, the only sign that a screen has more below is content running off the bottom edge.
+  Wall display, Lists: **tap a second list to see it beside the first.** Tap a third and it joins them. Each list has its own add box and its name at the top. Tap a list that is showing to put it away. The last list on the screen stays. Lists sit side by side while they fit, and stack on a narrower display. The display remembers which lists were showing, after a reload and overnight.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
