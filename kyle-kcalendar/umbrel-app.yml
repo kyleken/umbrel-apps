@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.3"
+version: "0.6.4"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Wall display, Lists: **tap a second list to see it beside the first.** Tap a third and it joins them. Each list has its own add box and its name at the top. Tap a list that is showing to put it away. The last list on the screen stays. Lists sit side by side while they fit, and stack on a narrower display. The display remembers which lists were showing, after a reload and overnight.
+  **A missed turn of a repeating task is now let go.** The task shows again on its next day: a daily task missed yesterday is simply today's, and a Monday task missed this week is next Monday's. This applies to the repeating tasks you already have, as soon as you update. New in a repeating task's form: **If it's missed**. *Skip it* (the usual) or *Keep it until done*, for things like mowing the lawn that shouldn't vanish because Saturday went by. Tasks that don't repeat still wait, overdue, until they are done. Each person's column now shows **today's tasks first, then an Overdue box underneath** for anything still waited for. This is on the display's Today screen and on the Tasks tab. Home shows Today before Overdue as well. A skipped task starts its new day with its steps unticked.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
