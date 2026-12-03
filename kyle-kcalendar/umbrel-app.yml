@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.0"
+version: "0.6.1"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  New: **Settings > Alexa** (parents who manage the household). Link in three steps: sign in on Amazon's own page, copy the address of the page you land on, paste it into Kcalendar. Kcalendar never sees your Amazon password. Once linked, Kcalendar looks at Alexa's shopping list **every minute**, adds what it finds to your Grocery list (or another list you choose), and **deletes it from Alexa's list**. Amounts are read: "two dozen eggs" becomes Eggs, 2 dozen. Items are sorted into aisles and marked 🗣️. Activity says "Alexa added…". Something already waiting on your list is left as it is; if an amount was said, it is added on. Something checked off earlier goes back on the list. An item is never added twice, even when deleting it from Alexa's list fails and has to be tried again. **Look now** checks straight away. The page shows when Kcalendar last looked, what came over recently, and, if a look fails, why in plain words. If Amazon stops accepting the sign-in (for example after an Amazon password change) the page says so and offers **Link again**. Nothing said to Alexa in the meantime is lost; it waits on Alexa's list. **Unlink** forgets the sign-in and asks Amazon to remove "Kcalendar" from the account's devices. Good to know: this uses the service behind the Alexa phone app. Amazon doesn't offer it to other apps and can change or stop it without notice. The sign-in Kcalendar keeps (encrypted, on your Umbrel) is the kind the Alexa app holds. Not yet tried against the real Amazon: your first link is the first real test. The empty "Chores & rewards" section is gone from Settings, since tasks cover it for now.
+  Kcalendar now reads **Alexa's other lists** too, not only her built-in shopping list. **Settings > Alexa > Alexa's lists** shows each list with a tick box and where it goes. Tick the ones to bring over. An Alexa list called **Grocery, Groceries or Shopping** is brought over to your grocery list without being asked. An Alexa list with the **same name as one of your lists** goes to that list: "Alexa, add paper towels to my Costco list" lands on Costco. Any other Alexa list is left alone until you tick it, because bringing a list over empties it at Amazon. The same thing said to two lists is one thing on your list. A list made in the Alexa app shows up within ten minutes, or at once with **Look now**. A list deleted there disappears from Settings. Your link from 0.6.0 carries on as it was. If you had pointed the shopping list at another list, it still goes there. Alexa's to-do list is not read.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
