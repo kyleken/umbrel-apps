@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.1"
+version: "0.6.2"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Kcalendar now reads **Alexa's other lists** too, not only her built-in shopping list. **Settings > Alexa > Alexa's lists** shows each list with a tick box and where it goes. Tick the ones to bring over. An Alexa list called **Grocery, Groceries or Shopping** is brought over to your grocery list without being asked. An Alexa list with the **same name as one of your lists** goes to that list: "Alexa, add paper towels to my Costco list" lands on Costco. Any other Alexa list is left alone until you tick it, because bringing a list over empties it at Amazon. The same thing said to two lists is one thing on your list. A list made in the Alexa app shows up within ten minutes, or at once with **Look now**. A list deleted there disappears from Settings. Your link from 0.6.0 carries on as it was. If you had pointed the shopping list at another list, it still goes there. Alexa's to-do list is not read.
+  **Scroll bars are hidden** on every screen: the wall display, phones and computers. Everything still scrolls by finger, mouse wheel, trackpad or the keyboard (arrow keys, Page Down, Space, End). Good to know: with no bar showing, the only sign that a screen has more below is content running off the bottom edge.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
