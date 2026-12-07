@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.5"
+version: "0.6.6"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Wall display: a **Full screen** button beside the gear. Tap it and the browser's address bar and the tablet's navigation bar go away. It needs no PIN, and works on a plain http address. The display remembers. After a reload, or after Kcalendar updates and the display reloads itself, the **first touch anywhere** puts it back in full screen (browsers only allow full screen in answer to a touch). To see the bars again, swipe in from the top or bottom edge as usual, or tap the button again (now **Leave full screen**). Leaving by the button turns the remembering off. The button isn't shown where there is nothing to hide (Kcalendar installed as an app) or where the browser can't do it (iPhone). This hides the bars; it doesn't lock the tablet. Android's app pinning, or a kiosk browser, does that.
+  Wall display: the **Today, Calendar, Lists and Tasks buttons now sit beside the clock**, in the part of the screen that doesn't scroll. They stay where they are while the screen below moves. On a narrower tablet, where one row can't hold the clock, the buttons, the faces and the settings buttons, the four buttons take a row of their own just under the clock. That row doesn't scroll either.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
