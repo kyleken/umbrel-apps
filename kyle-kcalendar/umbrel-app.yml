@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.6"
+version: "0.6.7"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  Wall display: the **Today, Calendar, Lists and Tasks buttons now sit beside the clock**, in the part of the screen that doesn't scroll. They stay where they are while the screen below moves. On a narrower tablet, where one row can't hold the clock, the buttons, the faces and the settings buttons, the four buttons take a row of their own just under the clock. That row doesn't scroll either.
+  **A task for more than one person now gives each of them their own.** Max ticking "Brush teeth" leaves Roe's to do. **The tasks you already have are split for you** when you update: every open task that was for several people becomes one per person, with the same details and steps. Tasks already finished are left as they were, so anything ticked today before the update still shows ticked for everyone it was for. When you pick two or more people in the task form, a choice appears: **One each** (the usual) or **One between them**, for a job that only needs doing once, like taking the bins out. Changing a task and adding a person gives that person their own copy. Each person's task is separate from then on: changing or deleting one doesn't touch the others.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar

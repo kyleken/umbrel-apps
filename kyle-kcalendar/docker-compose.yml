@@ -15,7 +15,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/kyleken/kcalendar:0.6.6@sha256:6a2c88cbe37427fde1164e8626d4c0151482e4c570a9f9eaa09c159200e261ce
+    image: ghcr.io/kyleken/kcalendar:0.6.7@sha256:9243abb5c5ca91ecc18b9d4e060e494a055242379fc53e531aba617005c029a4
     restart: on-failure
     stop_grace_period: 30s
     init: true
