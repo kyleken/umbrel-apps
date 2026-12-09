@@ -16,7 +16,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   api:
-    image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@API_DIGEST
+    image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@sha256:db3df475f05160b55ef93526d2f5259318cf7a1774e748ef98ae77fb9d995280
     restart: on-failure
     stop_grace_period: 30s
     environment:
@@ -55,7 +55,7 @@ services:
 
   db:
     # PostgreSQL 16 with PostGIS and TimescaleDB, the same image upstream uses.
-    image: timescale/timescaledb-ha:pg16@DB_DIGEST
+    image: timescale/timescaledb-ha:pg16@sha256:bcb3c5bef61e96fab61869385ea14e2afcd3aba4376921451323610a1a7ce74b
     restart: on-failure
     stop_grace_period: 60s
     environment:
