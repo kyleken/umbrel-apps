@@ -1,0 +1,49 @@
+manifestVersion: 1
+id: kyle-openfamily
+category: social
+name: OpenFamily
+version: "0.1.0-6b6968c"
+tagline: Private family location sharing, a self-hosted Life360 alternative
+description: >-
+  **First sign-in:** open OpenFamily and go to /admin. Sign in with
+  admin@openfamily.local and the password shown on this page. That account is the platform
+  admin and already has a family. Change its password in Settings once you're in.
+  Everyone else joins with an invite code, so there's no open signup.
+
+
+  OpenFamily is a self-hosted family GPS tracker: a live map of your family, SOS, Help
+  and Check In alerts, saved places with arrive and leave alerts, and 90 days of location
+  history. Family members use the OpenFamily Android app. You can download it from the
+  admin panel's APK page.
+
+
+  **The phone app needs HTTPS.** The Android app won't connect over plain http, so put
+  this app behind an HTTPS address with a real certificate first (for example Tailscale
+  Serve, or your own domain with Let's Encrypt). See the store's README.
+
+
+  OpenFamily has its own sign-in, so Umbrel's login is turned off for it. Nothing is opened
+  to the internet by this app. Everything it stores is in the app's data folder; the
+  database is in data/db.
+
+
+  This package builds OpenFamily (AGPL-3.0, github.com/wheresfrank/openfamily) at commit
+  6b6968c. It is not made or endorsed by the OpenFamily project.
+releaseNotes: >-
+  First version.
+developer: kyleken
+website: https://github.com/kyleken/umbrel-apps#openfamily
+dependencies: []
+repo: https://github.com/kyleken/umbrel-apps
+support: https://github.com/kyleken/umbrel-apps/issues
+
+port: 18100
+gallery: []
+path: "/admin"
+icon: https://raw.githubusercontent.com/kyleken/umbrel-apps/main/kyle-openfamily/icon.png
+
+defaultUsername: "admin@openfamily.local"
+deterministicPassword: true
+
+submitter: kyleken
+submission: https://github.com/kyleken/umbrel-apps
