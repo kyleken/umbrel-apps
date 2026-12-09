@@ -25,7 +25,7 @@ services:
       PROXY_TRUST_UPSTREAM: "true"
 
   web:
-    image: caddy:2-alpine@CADDY_DIGEST
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: on-failure
     command: ["sh", "-c", "printf '%s\\n' \"$$CADDYFILE\" > /tmp/Caddyfile && exec caddy run --adapter caddyfile --config /tmp/Caddyfile"]
     environment:
@@ -78,7 +78,7 @@ services:
       retries: 6
 
   api:
-    image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@sha256:db3df475f05160b55ef93526d2f5259318cf7a1774e748ef98ae77fb9d995280
+    image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@sha256:06b505616afe84e5800bfc823c41604ed2e0604bcd2ee5750a3086f9d4fa2cd7
     restart: on-failure
     stop_grace_period: 30s
     environment:
