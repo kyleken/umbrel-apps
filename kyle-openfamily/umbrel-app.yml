@@ -2,7 +2,7 @@ manifestVersion: 1
 id: kyle-openfamily
 category: social
 name: OpenFamily
-version: "0.1.0-6b6968c"
+version: "0.1.0-6b6968c-2"
 tagline: Private family location sharing, a self-hosted Life360 alternative
 description: >-
   **First sign-in:** open OpenFamily and go to /admin. Sign in with
@@ -17,9 +17,10 @@ description: >-
   admin panel's APK page.
 
 
-  **The phone app needs HTTPS.** The Android app won't connect over plain http, so put
-  this app behind an HTTPS address with a real certificate first (for example Tailscale
-  Serve, or your own domain with Let's Encrypt). See the store's README.
+  **The phone app needs HTTPS.** The Android app won't connect over plain http. The
+  store's README shows how to publish this app with Tailscale Funnel, so phones work
+  anywhere without Tailscale. The admin panel stays private either way: it only opens at
+  home or over your tailnet, never through Funnel or from the internet.
 
 
   OpenFamily has its own sign-in, so Umbrel's login is turned off for it. Nothing is opened
@@ -30,7 +31,9 @@ description: >-
   This package builds OpenFamily (AGPL-3.0, github.com/wheresfrank/openfamily) at commit
   6b6968c. It is not made or endorsed by the OpenFamily project.
 releaseNotes: >-
-  First version.
+  Ready for Tailscale Funnel: a small proxy now sits in front of OpenFamily. The admin
+  panel only opens at home or over your tailnet, and sign-in limits now count each
+  visitor's real IP, so they can't be dodged.
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#openfamily
 dependencies: []

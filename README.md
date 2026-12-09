@@ -176,7 +176,7 @@ What the package sets up:
   so `.github/workflows/openfamily-image.yml` builds the API from that commit for amd64 and
   arm64 and pushes it to `ghcr.io/kyleken/openfamily-api`. The database is
   `timescale/timescaledb-ha:pg16` (PostgreSQL with PostGIS and TimescaleDB), as upstream uses.
-  Both are pinned by digest.
+  All images are pinned by digest.
 - Data: the database is in `data/db` of the app's folder (back it up); the cached Android APK
   is in `data/apk`.
 - The first platform admin is created on first start: `admin@openfamily.local`, with the
@@ -186,30 +186,56 @@ What the package sets up:
   a family admin in the app.
 - Umbrel's login is off (`PROXY_AUTH_ADD=false`), because the phone app talks to the API
   directly. OpenFamily checks every request itself.
-- Left out from upstream: Caddy (Umbrel serves the app instead), ntfy (Android push while the
+- A Caddy proxy (`web`, `caddy:2-alpine`) sits in front of the API and keeps the admin panel
+  private (see below).
+- Left out from upstream: Caddy's HTTPS setup (Funnel provides HTTPS instead), ntfy (Android push while the
   app is closed) and the self-update sidecar (it needs the Docker socket; update from this
   store instead). In-app alerts and the live map work without ntfy while the app is running.
 - The icon is OpenFamily's own logo (`assets/brand/openfamily/openfamily-icon-on-accent.svg`,
   AGPL-3.0) on its accent colour. This package is not made or endorsed by the OpenFamily project.
 
-### HTTPS is required for the phone app
+### HTTPS for the phone app: Tailscale Funnel
 
 The Android app refuses plain http (`usesCleartextTraffic="false"`) and only trusts public
-certificates, so `http://umbrel:18100` works for the admin panel in a browser but not for
-phones. Give the app an HTTPS address with a real certificate, for example:
+certificates. `http://umbrel:18100` works for the admin panel in a browser, but not for phones.
+The recommended setup is **Tailscale Funnel**. Tailscale runs only on the Umbrel, the phones need
+nothing, and the encryption ends on the Umbrel, so Tailscale's relays can't read locations. Your
+home IP stays hidden.
 
-1. **Tailscale Serve:** run `tailscale serve --bg 18100` inside the Umbrel Tailscale app's
-   container (for example `sudo docker exec -it $(sudo docker ps -qf name=tailscale) tailscale serve --bg 18100`),
-   then use `https://umbrel.<tailnet>.ts.net`. Every
-   family member's phone needs Tailscale switched on, all the time, so locations keep arriving.
-2. **Your own domain** with a Let's Encrypt DNS-01 certificate in Nginx Proxy Manager, pointed at
-   the Umbrel's Tailscale IP. Same Tailscale requirement as option 1.
-3. **Public access** (Cloudflare Tunnel or a port forward): phones don't need Tailscale, but the
-   server is on the internet. Read upstream's `docs/self-hosting.md` first.
+1. In the Tailscale admin console, open **DNS** and turn on **MagicDNS** and **HTTPS Certificates**.
+2. Find the Umbrel Tailscale app's container: `sudo docker ps --format '{{.Names}}' | grep -i tailscale`
+   (probably `tailscale_web_1`).
+3. Start Funnel on port 8443 (umbrelOS already uses 443):
+   `sudo docker exec -it tailscale_web_1 tailscale funnel --bg --https=8443 http://127.0.0.1:18100`.
+   The first time, it prints a link that allows Funnel for this machine. Open it, then run the
+   command again.
+4. Check it from a phone with Wi-Fi and Tailscale off:
+   `https://umbrel.<tailnet>.ts.net:8443/healthz` should show `{"status":"ok"}`. A new Funnel name
+   can take a few minutes to start working.
+5. Use `https://umbrel.<tailnet>.ts.net:8443` as the server address in the phone app.
+
+To stop: `sudo docker exec tailscale_web_1 tailscale funnel --https=8443 off`.
+
+**What's protected.** A Caddy proxy (`web`) sits between Umbrel and OpenFamily:
+
+- `/admin` and `/api/admin` answer only on your LAN or tailnet. They return 403 to any request
+  that came through Funnel (Tailscale marks those with a header visitors can't fake) and to any
+  visitor with a public IP. Even a stolen admin password can't be used from the internet.
+- The API sees each visitor's real IP, worked out from Funnel's `X-Forwarded-For` (Umbrel passes it
+  through with `PROXY_TRUST_UPSTREAM`). Visitors can't fake it. So OpenFamily's own sign-in limits
+  work per visitor: 20 attempts per IP and 8 per email, per 15 minutes.
+- Turn on two-factor login for the admin account in the admin panel's Settings.
+
+The CI test (`.github/scripts/test-openfamily.sh`) checks all of this, including path tricks such
+as `//api/admin`, on every change.
+
+Other ways to get HTTPS: Tailscale Serve (private, but every phone needs Tailscale always on); or
+a small VPS that passes the encrypted traffic through to the Umbrel on your own domain. Avoid
+Cloudflare Tunnel: Cloudflare decrypts the traffic, so it would see every location.
 
 ### First steps
 
-1. Install OpenFamily from this store and open it. Umbrel opens `/admin`.
+1. Install OpenFamily from this store and open it, at home or over your tailnet. Umbrel opens `/admin`.
 2. Sign in with `admin@openfamily.local` and the password on the app's page in umbrelOS.
 3. Settings: change the password. Families: rename your family and create invite codes.
 4. APK: download the Android app and install it on each phone. Enter your HTTPS address, then
