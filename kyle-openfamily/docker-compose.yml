@@ -1,19 +1,81 @@
 # OpenFamily (github.com/wheresfrank/openfamily, AGPL-3.0) at commit 6b6968c.
 # The API image is built by .github/workflows/openfamily-image.yml in this repo, because
-# OpenFamily publishes no images. Upstream's Caddy (TLS), ntfy (Android push) and updater
-# (needs the Docker socket) services are left out: Umbrel's app_proxy serves the API, and
-# updates come from this store.
+# OpenFamily publishes no images. Upstream's Caddy-with-TLS, ntfy (Android push) and updater
+# (needs the Docker socket) services are left out; updates come from this store.
+#
+# Request path: Umbrel's app proxy -> web (Caddy, below) -> api. Caddy is here so the app
+# can be published with Tailscale Funnel safely:
+#   - /admin and /api/admin are refused for Funnel requests and for any visitor whose IP
+#     isn't on the LAN or tailnet, so the platform admin is never reachable from the internet;
+#   - the visitor's real IP is passed to the API in a form it can't be spoofed in, so
+#     OpenFamily's own sign-in limits (20 per IP, 8 per email, per 15 minutes) work.
 version: "3.7"
 
 services:
   app_proxy:
     environment:
       # Format: <app-id>_<docker-service-name>_1
-      APP_HOST: kyle-openfamily_api_1
+      APP_HOST: kyle-openfamily_web_1
       APP_PORT: 8080
       # OpenFamily has its own sign-in (JWT). Umbrel's login would block the phone app's
       # API calls and WebSocket.
       PROXY_AUTH_ADD: "false"
+      # Pass X-Forwarded-For through unchanged, so Caddy sees the address Tailscale Funnel
+      # puts there (the visitor's), not Umbrel's own. Caddy decides what to trust.
+      PROXY_TRUST_UPSTREAM: "true"
+
+  web:
+    image: caddy:2-alpine@CADDY_DIGEST
+    restart: on-failure
+    command: ["sh", "-c", "printf '%s\\n' \"$$CADDYFILE\" > /tmp/Caddyfile && exec caddy run --adapter caddyfile --config /tmp/Caddyfile"]
+    environment:
+      # The whole Caddy config lives here, so it changes with each app update.
+      CADDYFILE: |
+        {
+        	admin off
+        	auto_https off
+        	servers {
+        		# Read the visitor's IP from X-Forwarded-For right to left, skipping only
+        		# hops on private addresses (Umbrel's proxy, Docker, localhost). Entries a
+        		# visitor adds on the left are ignored.
+        		trusted_proxies static private_ranges
+        		trusted_proxies_strict
+        		client_ip_headers X-Forwarded-For
+        	}
+        }
+
+        :8080 {
+        	# Tailscale Funnel adds this header to every request from the internet and
+        	# removes any copy the visitor sends.
+        	@funnelAdmin {
+        		path /admin /admin/* /api/admin /api/admin/*
+        		header Tailscale-Funnel-Request *
+        	}
+        	# Anyone not on the LAN (private ranges) or the tailnet (100.64.0.0/10).
+        	@remoteAdmin {
+        		path /admin /admin/* /api/admin /api/admin/*
+        		not client_ip private_ranges 100.64.0.0/10 fd7a:115c:a1e0::/48
+        	}
+        	respond @funnelAdmin "The OpenFamily admin panel is only available at home or over your tailnet." 403
+        	respond @remoteAdmin "The OpenFamily admin panel is only available at home or over your tailnet." 403
+
+        	reverse_proxy kyle-openfamily_api_1:8080 {
+        		# OpenFamily reads True-Client-IP, then X-Real-IP, then X-Forwarded-For.
+        		# Give it only the IP worked out above.
+        		header_up -True-Client-IP
+        		header_up -Forwarded
+        		header_up X-Real-IP {client_ip}
+        		header_up X-Forwarded-For {client_ip}
+        	}
+        }
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
 
   api:
     image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@sha256:db3df475f05160b55ef93526d2f5259318cf7a1774e748ef98ae77fb9d995280
