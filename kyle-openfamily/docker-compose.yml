@@ -1,0 +1,73 @@
+# OpenFamily (github.com/wheresfrank/openfamily, AGPL-3.0) at commit 6b6968c.
+# The API image is built by .github/workflows/openfamily-image.yml in this repo, because
+# OpenFamily publishes no images. Upstream's Caddy (TLS), ntfy (Android push) and updater
+# (needs the Docker socket) services are left out: Umbrel's app_proxy serves the API, and
+# updates come from this store.
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Format: <app-id>_<docker-service-name>_1
+      APP_HOST: kyle-openfamily_api_1
+      APP_PORT: 8080
+      # OpenFamily has its own sign-in (JWT). Umbrel's login would block the phone app's
+      # API calls and WebSocket.
+      PROXY_AUTH_ADD: "false"
+
+  api:
+    image: ghcr.io/kyleken/openfamily-api:0.1.0-6b6968c@sha256:db3df475f05160b55ef93526d2f5259318cf7a1774e748ef98ae77fb9d995280
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      HTTP_ADDR: ":8080"
+      # Container names, not service names: Umbrel puts every app on one shared network.
+      # The database is only reachable on that internal network, so no TLS to it.
+      DATABASE_URL: postgres://openfamily:${APP_PASSWORD}@kyle-openfamily_db_1:5432/openfamily?sslmode=disable
+      # APP_ENV=production only adds a check that refuses sslmode=disable, which doesn't
+      # fit an internal database. JWT and TLS checks run either way.
+      APP_ENV: development
+      # Signs sign-in tokens. Umbrel keeps APP_SEED the same across updates.
+      JWT_SECRET: ${APP_SEED}
+      ACCESS_TOKEN_TTL: "15m"
+      REFRESH_TOKEN_TTL: "720h"
+      # TLS is terminated in front of Umbrel (Tailscale Serve or your own HTTPS proxy).
+      TLS_BEHIND_PROXY: "true"
+      # Creates the first platform admin on first start (password: the one umbrelOS shows
+      # for this app) and closes open registration, so new members need an invite code.
+      # Leave this email as it is: the server re-creates the account if it's missing.
+      PLATFORM_ADMIN_EMAIL: admin@openfamily.local
+      PLATFORM_ADMIN_PASSWORD: ${APP_PASSWORD}
+      # The admin panel's APK page fetches the Android app from OpenFamily's GitHub releases.
+      APK_DIR: /data/apk
+      APK_GITHUB_REPO: wheresfrank/openfamily
+      VERBOSE_PUSH: "false"
+    volumes:
+      - ${APP_DATA_DIR}/data/apk:/data/apk
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  db:
+    # PostgreSQL 16 with PostGIS and TimescaleDB, the same image upstream uses.
+    image: timescale/timescaledb-ha:pg16@sha256:bcb3c5bef61e96fab61869385ea14e2afcd3aba4376921451323610a1a7ce74b
+    restart: on-failure
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_USER: openfamily
+      POSTGRES_PASSWORD: ${APP_PASSWORD}
+      POSTGRES_DB: openfamily
+    volumes:
+      # The image runs as uid 1000 and keeps its data in /home/postgres/pgdata/data.
+      # Mounting the parent lets it create that folder itself. Back up data/db.
+      - ${APP_DATA_DIR}/data/db:/home/postgres/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openfamily -d openfamily"]
+      interval: 5s
+      timeout: 5s
+      retries: 24

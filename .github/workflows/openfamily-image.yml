@@ -1,0 +1,152 @@
+# Builds OpenFamily's API image for the kyle-openfamily Umbrel app.
+#
+# OpenFamily (https://github.com/wheresfrank/openfamily, AGPL-3.0) publishes no Docker
+# images: its own docker-compose.yml builds the API from source. Umbrel can't build on
+# install, so this workflow builds backend/Dockerfile at a pinned upstream commit for
+# amd64 and arm64 and pushes it to ghcr.io/kyleken/openfamily-api.
+#
+# To move to a newer OpenFamily: change OPENFAMILY_REF and IMAGE_TAG below, push, then
+# copy the digest from the run's summary into kyle-openfamily/docker-compose.yml.
+name: OpenFamily image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/openfamily-image.yml
+      - kyle-openfamily/docker-compose.yml
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  OPENFAMILY_REF: 6b6968c3a83cab1c3ae0af6880d5f08b41bce0b0
+  IMAGE: ghcr.io/kyleken/openfamily-api
+  IMAGE_TAG: 0.1.0-6b6968c
+  # The database image the app uses. Its digest is printed so the compose file can pin it.
+  DB_IMAGE: timescale/timescaledb-ha:pg16
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      api_digest: ${{ steps.build.outputs.digest }}
+      db_digest: ${{ steps.summary.outputs.db_digest }}
+    steps:
+      - name: Check out OpenFamily at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: wheresfrank/openfamily
+          ref: ${{ env.OPENFAMILY_REF }}
+          path: openfamily
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push the API
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: openfamily
+          file: openfamily/backend/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            GIT_COMMIT=${{ env.OPENFAMILY_REF }}
+          tags: ${{ env.IMAGE }}:${{ env.IMAGE_TAG }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.title=openfamily-api
+            org.opencontainers.image.description=OpenFamily API (github.com/wheresfrank/openfamily @ ${{ env.OPENFAMILY_REF }}) for the kyle-openfamily Umbrel app
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.version=${{ env.IMAGE_TAG }}
+            org.opencontainers.image.revision=${{ env.OPENFAMILY_REF }}
+          push: true
+          cache-from: type=gha,scope=openfamily-api
+          cache-to: type=gha,mode=max,scope=openfamily-api
+
+      - name: Summary (digests to pin)
+        id: summary
+        run: |
+          db_digest=$(docker buildx imagetools inspect "$DB_IMAGE" --format '{{json .Manifest}}' | jq -r .digest)
+          echo "db_digest=$db_digest" >> "$GITHUB_OUTPUT"
+          docker logout ghcr.io
+          if docker buildx imagetools inspect "$IMAGE:$IMAGE_TAG" >/dev/null 2>&1; then
+            public="yes"
+          else
+            public="NO: make the openfamily-api package public in GitHub (Packages, Package settings, Change visibility)"
+          fi
+          {
+            echo "### Pin these in kyle-openfamily/docker-compose.yml"
+            echo '```'
+            echo "$IMAGE:$IMAGE_TAG@${{ steps.build.outputs.digest }}"
+            echo "$DB_IMAGE@$db_digest"
+            echo '```'
+            echo "Anonymous pull works (Umbrel needs this): $public"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Starts kyle-openfamily/docker-compose.yml the way umbrelOS does (underscore container
+  # names, data folder owned by uid 1000, APP_* variables) with the images just built, then
+  # checks health, the first-admin sign-in and the admin panel.
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_DATA_DIR: ${{ github.workspace }}/app-data
+      APP_PASSWORD: umbrel-test-password-0123456789abcdef
+      APP_SEED: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare the app the way umbrelOS installs it
+        run: |
+          mkdir -p "$APP_DATA_DIR"
+          cp -r kyle-openfamily/data "$APP_DATA_DIR/"
+          sudo chown -R 1000:1000 "$APP_DATA_DIR"
+          # app_proxy is added by umbrelOS; stand in for it by publishing the API port.
+          yq '
+            del(.services.app_proxy) |
+            .services.api.image = "${{ env.IMAGE }}:${{ env.IMAGE_TAG }}@${{ needs.build.outputs.api_digest }}" |
+            .services.db.image = "${{ env.DB_IMAGE }}@${{ needs.build.outputs.db_digest }}" |
+            .services.api.ports = ["18100:8080"]
+          ' kyle-openfamily/docker-compose.yml > /tmp/compose.yml
+          cat /tmp/compose.yml
+
+      - name: Start
+        run: docker compose --compatibility -p kyle-openfamily -f /tmp/compose.yml up -d --wait --wait-timeout 300
+
+      - name: Check health, admin sign-in and admin panel
+        run: |
+          set -e
+          curl -fsS http://127.0.0.1:18100/healthz; echo
+          token=$(curl -fsS -X POST http://127.0.0.1:18100/auth/login \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"admin@openfamily.local\",\"password\":\"$APP_PASSWORD\"}" | jq -r .access_token)
+          test -n "$token" && test "$token" != null
+          echo "admin sign-in OK"
+          curl -fsS -o /dev/null -w 'admin panel HTTP %{http_code}\n' http://127.0.0.1:18100/admin/
+          # Open signup must be closed.
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:18100/auth/register \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"someone@example.com","password":"supersecret123","name":"Someone"}')
+          echo "register without invite: HTTP $code"
+          test "$code" -ge 400
+          # Restart keeps data and doesn't duplicate the admin.
+          docker compose --compatibility -p kyle-openfamily -f /tmp/compose.yml restart
+          docker compose --compatibility -p kyle-openfamily -f /tmp/compose.yml up -d --wait --wait-timeout 120
+          curl -fsS -X POST http://127.0.0.1:18100/auth/login -H 'Content-Type: application/json' \
+            -d "{\"email\":\"admin@openfamily.local\",\"password\":\"$APP_PASSWORD\"}" | jq -e .access_token >/dev/null
+          echo "sign-in after restart OK"
+          sudo ls -la "$APP_DATA_DIR/data/db"
+
+      - name: Logs
+        if: always()
+        run: docker compose --compatibility -p kyle-openfamily -f /tmp/compose.yml logs --no-color | tail -150
