@@ -5,7 +5,7 @@ storage:
   dataRoot: data
 category: productivity
 name: Kcalendar
-version: "0.6.7"
+version: "0.7.0"
 tagline: Your family's calendar, lists and chores in one place
 description: >-
   **First run:** open Kcalendar and follow the three setup steps. The first step asks for a
@@ -27,7 +27,7 @@ description: >-
 
   Kcalendar backs up every night into data/app/backups. The app data folder holds everything.
 releaseNotes: >-
-  **A task for more than one person now gives each of them their own.** Max ticking "Brush teeth" leaves Roe's to do. **The tasks you already have are split for you** when you update: every open task that was for several people becomes one per person, with the same details and steps. Tasks already finished are left as they were, so anything ticked today before the update still shows ticked for everyone it was for. When you pick two or more people in the task form, a choice appears: **One each** (the usual) or **One between them**, for a job that only needs doing once, like taking the bins out. Changing a task and adding a person gives that person their own copy. Each person's task is separate from then on: changing or deleting one doesn't touch the others.
+  **New: Settings > Outside access.** With Tailscale Funnel set up on the Umbrel, the family can open the calendar, lists and tasks from anywhere. **Off by default.** While it is off, the internet address shows "Not available." and nothing else. Only an admin signed in at home can turn it on. **A code from home.** The first sign-in on each device away from home needs the password and a 6-number code that someone at home gets from Settings. After that the device is remembered. **You choose who.** Parents can sign in away from home unless you turn them off. Children can only if you turn them on. **Everyday parts only.** Away from home, Settings, Family, backups, Alexa, wall displays, passwords and PINs are closed, even for an admin. **Strangers can't lock you out at home.** Wrong passwords from the internet are counted separately, and sign-in tries are now counted per visitor. **A lost phone** can be removed from Settings. It is signed out within seconds. Each sign-in away from home, new device and code is recorded on the Activity page. A screen that is signed out from somewhere else now shows the sign-in page straight away. After updating, restart Kcalendar once from umbrelOS. The steps for the internet address are in Settings > Outside access.
 
 developer: kyleken
 website: https://github.com/kyleken/umbrel-apps#kcalendar
