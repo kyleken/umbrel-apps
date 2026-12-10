@@ -13,9 +13,13 @@ services:
       # it can't follow you to a Tailscale address, and it hides the home-screen icon and
       # manifest from iPhones. The first admin needs the setup code below.
       PROXY_AUTH_ADD: "false"
+      # Pass the visitor's real address through instead of the proxy's own. Tailscale sets it for every
+      # request it forwards, so Kcalendar can count sign-in tries per visitor and tell the internet
+      # (Tailscale Funnel) from home. See docs/guides/outside-access.md.
+      PROXY_TRUST_UPSTREAM: "true"
 
   web:
-    image: ghcr.io/kyleken/kcalendar:0.6.7@sha256:9243abb5c5ca91ecc18b9d4e060e494a055242379fc53e531aba617005c029a4
+    image: ghcr.io/kyleken/kcalendar:0.7.0@sha256:e5e2821ca2fc4d1c4883a20e1764e4a8a1c024a28396b826d912e5f667de3cd5
     restart: on-failure
     stop_grace_period: 30s
     init: true
